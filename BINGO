@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Digital Twin for BINGO Industries</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .kpi-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-[#003f5c] text-white">
+
+    <div class="container mx-auto px-6 py-12">
+
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-black text-[#ffa600] uppercase tracking-wider">Powering the Future of Waste</h1>
+            <p class="mt-4 text-xl md:text-2xl font-light text-gray-300 max-w-4xl mx-auto">An AI-Powered Digital Twin to Optimise the Eastern Creek Landfill-Gas to Power Project</p>
+        </header>
+        
+        <main>
+            <section id="challenge" class="mb-20">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                    <div class="md:col-span-1 text-center">
+                        <div class="text-8xl font-black text-[#ff764a]">3rd</div>
+                        <p class="text-lg font-semibold mt-2">Largest Anthropogenic Methane Source</p>
+                        <p class="text-gray-400 mt-1">Landfills represent a significant environmental challenge and a missed opportunity for energy generation.</p>
+                    </div>
+                    <div class="md:col-span-2 bg-[#0d4f6c] p-8 rounded-2xl shadow-2xl">
+                        <h2 class="text-3xl font-bold text-[#ffa600] mb-4">The Challenge with Traditional Models</h2>
+                        <p class="text-lg text-gray-300">Traditional methods for estimating landfill gas, like the LandGEM model, are often inaccurate. They can underestimate methane emissions by up to <span class="font-bold text-white">80%</span>, failing to account for unique site conditions. This leads to inefficient operations, lost revenue from potential energy generation, and higher-than-necessary greenhouse gas emissions. BINGO has an opportunity to lead the industry by moving beyond these static models.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="solution" class="mb-20 text-center">
+                <h2 class="text-4xl font-bold mb-2">The Solution: A Smart, Dynamic Digital Twin</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-10">We propose a live, virtual replica of the Eastern Creek facility that uses real-time data to learn, predict, and optimise LFG operations.</p>
+                
+                <div class="flex flex-col md:flex-row justify-center items-center space-y-6 md:space-y-0 md:space-x-6 text-lg">
+                    <div class="flex flex-col items-center p-6 bg-[#0d4f6c] rounded-2xl shadow-lg w-full md:w-auto">
+                        <div class="text-4xl mb-3">🌍</div>
+                        <h3 class="font-bold">Real World Landfill</h3>
+                        <p class="text-sm text-gray-400">Physical Operations</p>
+                    </div>
+                    <div class="text-3xl font-bold text-[#ffa600] transform md:-rotate-0">→</div>
+                    <div class="flex flex-col items-center p-6 bg-[#0d4f6c] rounded-2xl shadow-lg w-full md:w-auto">
+                        <div class="text-4xl mb-3">📡</div>
+                        <h3 class="font-bold">Real-Time Data</h3>
+                        <p class="text-sm text-gray-400">SCADA, Sensors, Weather</p>
+                    </div>
+                    <div class="text-3xl font-bold text-[#ffa600] transform md:-rotate-0">→</div>
+                    <div class="flex flex-col items-center p-6 bg-[#7a5195] rounded-2xl shadow-lg w-full md:w-auto">
+                        <div class="text-4xl mb-3">🧠</div>
+                        <h3 class="font-bold">AI-Powered Digital Twin</h3>
+                        <p class="text-sm text-gray-300">ML Models & Simulation</p>
+                    </div>
+                    <div class="text-3xl font-bold text-[#ffa600] transform md:-rotate-0">→</div>
+                    <div class="flex flex-col items-center p-6 bg-[#0d4f6c] rounded-2xl shadow-lg w-full md:w-auto">
+                        <div class="text-4xl mb-3">📊</div>
+                        <h3 class="font-bold">Optimised Insights</h3>
+                        <p class="text-sm text-gray-400">Dashboards & ESG Reports</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="methodology" class="mb-20">
+                <h2 class="text-4xl font-bold text-center mb-10">How It Works: Model → Optimise → Analyse</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white/10 p-6 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-4 text-[#ffa600]">1. Model: AI-Enhanced Forecasting</h3>
+                        <p class="mb-4 text-gray-300">First, we replace outdated static models with a dynamic, learning system. Our AI calibrates predictions based on real-time data, dramatically improving forecast accuracy for methane flow and quality.</p>
+                        <div class="chart-container">
+                            <canvas id="modelChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-4 text-[#ffa600]">2. Optimise: Smart Dispatch Decisions</h3>
+                        <p class="mb-4 text-gray-300">The Digital Twin's core function is to optimise the use of captured gas. It advises operators on the best dispatch strategy—sending gas to generators for power or to the flare—maximising energy production and revenue.</p>
+                        <div class="chart-container">
+                            <canvas id="optimiseChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-4 text-[#ffa600]">3. Analyse: Automated ESG Reporting</h3>
+                        <p class="mb-4 text-gray-300">Finally, the system provides transparent, automated, and auditable ESG dashboards. We use Explainable AI to show not just *what* is happening, but *why*, building trust and ensuring compliance.</p>
+                        <div class="chart-container">
+                            <canvas id="analyseChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="outcomes" class="mb-20 text-center">
+                <h2 class="text-4xl font-bold mb-10">Target Outcomes in 12 Months</h2>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="p-6 kpi-card rounded-2xl">
+                        <p class="text-5xl font-black text-[#ffa600]">+10-20%</p>
+                        <p class="mt-2 font-semibold">Methane Capture</p>
+                    </div>
+                    <div class="p-6 kpi-card rounded-2xl">
+                        <p class="text-5xl font-black text-[#ff764a]">+5-10%</p>
+                        <p class="mt-2 font-semibold">MWh Generation</p>
+                    </div>
+                    <div class="p-6 kpi-card rounded-2xl">
+                        <p class="text-5xl font-black text-[#ffa600]">-20-40%</p>
+                        <p class="mt-2 font-semibold">Unnecessary Flaring</p>
+                    </div>
+                    <div class="p-6 kpi-card rounded-2xl">
+                        <p class="text-5xl font-black text-[#ff764a]">>95%</p>
+                        <p class="mt-2 font-semibold">Generator Uptime</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="workplan" class="mb-12">
+                <h2 class="text-4xl font-bold text-center mb-12">12-Month Project Timeline</h2>
+                <div class="relative">
+                    <div class="absolute left-1/2 h-full w-1 bg-white/20 transform -translate-x-1/2"></div>
+                    <div class="space-y-12">
+                        <div class="relative">
+                            <div class="absolute left-1/2 w-6 h-6 bg-[#ffa600] rounded-full transform -translate-x-1/2 border-4 border-[#003f5c]"></div>
+                            <div class="md:flex md:items-center md:justify-end md:mr-10">
+                                <div class="md:w-5/12 text-center md:text-right">
+                                    <div class="p-6 bg-white/10 rounded-2xl shadow-lg">
+                                        <h3 class="text-xl font-bold">Months 1-2: Foundation</h3>
+                                        <p class="text-gray-300 mt-2">Data onboarding, SCADA integration, and building the baseline LandGEM model.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <div class="absolute left-1/2 w-6 h-6 bg-[#ff764a] rounded-full transform -translate-x-1/2 border-4 border-[#003f5c]"></div>
+                            <div class="md:flex md:items-center md:ml-10">
+                                <div class="md:w-5/12 text-center md:text-left">
+                                     <div class="p-6 bg-white/10 rounded-2xl shadow-lg">
+                                        <h3 class="text-xl font-bold">Months 3-5: Model Development</h3>
+                                        <p class="text-gray-300 mt-2">Training ML models for parameter calibration and creating methane flow forecasts.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="relative">
+                            <div class="absolute left-1/2 w-6 h-6 bg-[#ffa600] rounded-full transform -translate-x-1/2 border-4 border-[#003f5c]"></div>
+                             <div class="md:flex md:items-center md:justify-end md:mr-10">
+                                <div class="md:w-5/12 text-center md:text-right">
+                                    <div class="p-6 bg-white/10 rounded-2xl shadow-lg">
+                                        <h3 class="text-xl font-bold">Months 6-9: Optimisation Pilots</h3>
+                                        <p class="text-gray-300 mt-2">Launching advisory pilots for wellfield control and generator-vs-flare dispatch.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <div class="absolute left-1/2 w-6 h-6 bg-[#ff764a] rounded-full transform -translate-x-1/2 border-4 border-[#003f5c]"></div>
+                             <div class="md:flex md:items-center md:ml-10">
+                                <div class="md:w-5/12 text-center md:text-left">
+                                     <div class="p-6 bg-white/10 rounded-2xl shadow-lg">
+                                        <h3 class="text-xl font-bold">Months 10-12: Finalisation & Rollout</h3>
+                                        <p class="text-gray-300 mt-2">Deploying ESG dashboards, validating the business case, and planning for full rollout.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-20 border-t border-white/20 pt-8">
+            <p class="text-lg font-bold">Partnering for a Waste-Free Australia</p>
+            <p class="text-gray-400">This project will solidify BINGO's position as an industry leader in sustainability and digital innovation.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const tooltipCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                },
+                legend: {
+                    labels: {
+                        color: 'white'
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    ticks: { color: 'white' },
+                    grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                },
+                x: {
+                    ticks: { color: 'white' },
+                    grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                }
+            }
+        };
+
+        const wrapLabel = (label) => {
+            if (label.length > 16) {
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > 16) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            }
+            return label;
+        };
+
+        const modelChartCtx = document.getElementById('modelChart').getContext('2d');
+        const modelChart = new Chart(modelChartCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+                datasets: [{
+                    label: 'Traditional Model (LandGEM)',
+                    data: [55, 55, 55, 55, 55, 55, 55, 55],
+                    borderColor: '#7a5195',
+                    borderDash: [5, 5],
+                    tension: 0.1,
+                    fill: false,
+                }, {
+                    label: 'AI-Calibrated Forecast',
+                    data: [50, 58, 52, 65, 60, 72, 68, 75],
+                    borderColor: '#ff764a',
+                    tension: 0.4,
+                    fill: false,
+                }]
+            },
+            options: { ...tooltipCallback, maintainAspectRatio: false }
+        });
+
+        const optimiseChartCtx = document.getElementById('optimiseChart').getContext('2d');
+        const optimiseChart = new Chart(optimiseChartCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Gas to Power Generation', 'Gas to Flare'],
+                datasets: [{
+                    label: 'Gas Dispatch',
+                    data: [80, 20],
+                    backgroundColor: ['#ff764a', '#7a5195'],
+                    hoverOffset: 4
+                }]
+            },
+            options: { ...tooltipCallback, maintainAspectRatio: false }
+        });
+
+        const analyseChartCtx = document.getElementById('analyseChart').getContext('2d');
+        const analyseChart = new Chart(analyseChartCtx, {
+            type: 'bar',
+            data: {
+                labels: [wrapLabel('Methane Capture Efficiency'), wrapLabel('MWh Generated'), wrapLabel('Flare Hours Reduced')],
+                datasets: [{
+                    label: 'Projected Improvement',
+                    data: [15, 8, 30],
+                    backgroundColor: ['#ffa600', '#ff764a', '#ef5675'],
+                }]
+            },
+            options: {
+                ...tooltipCallback,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    ...tooltipCallback.plugins,
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
